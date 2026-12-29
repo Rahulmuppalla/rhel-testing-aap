@@ -1,0 +1,26 @@
+---
+- name: Manage files and directories
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Create automation directory
+      ansible.builtin.file:
+        path: /tmp/aap-automation
+        state: directory
+        mode: '0755'
+
+    - name: Create a test file
+      ansible.builtin.copy:
+        content: "This file was created by Ansible Automation Platform."
+        dest: /tmp/aap-automation/hello.txt
+        mode: '0644'
+
+    - name: Verify file
+      ansible.builtin.command: cat /tmp/aap-automation/hello.txt
+      register: file_content
+      changed_when: false
+
+    - name: Display file content
+      ansible.builtin.debug:
+        var: file_content.stdout

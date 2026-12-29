@@ -1,0 +1,12 @@
+---
+- name: Test AAP connectivity
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Ping managed hosts
+      ansible.builtin.ping:
+
+    - name: Display success message
+      ansible.builtin.debug:
+        msg: "AAP successfully connected to {{ inventory_hostname }}"
