@@ -1,0 +1,22 @@
+---
+- name: My first AAP automation
+  hosts: all
+  gather_facts: true
+
+  tasks:
+    - name: Display hostname
+      ansible.builtin.debug:
+        msg: "Hello from AAP! Hostname is {{ inventory_hostname }}"
+
+    - name: Display operating system
+      ansible.builtin.debug:
+        msg: "Operating system: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: whoami
+      ansible.builtin.command: whoami
+      register: whoami
+      changed_when: false
+
+    - name: Display uptime
+      ansible.builtin.debug:
+        var: whoami.stdout
