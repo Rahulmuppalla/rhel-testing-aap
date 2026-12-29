@@ -1,0 +1,49 @@
+---
+- name: Linux Server Health Check
+  hosts: all
+  gather_facts: true
+
+  vars:
+    report_type: full
+    include_uptime: "yes"
+    report_label: "AAP Lab Health Check"
+
+  tasks:
+    - name: Display report label
+      ansible.builtin.debug:
+        msg: "Report: {{ report_label }}"
+
+    - name: Display basic system information
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{ ansible_hostname }}"
+          - "OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+          - "CPU cores: {{ ansible_processor_vcpus }}"
+      when: report_type in ['basic', 'full']
+
+    - name: Collect disk usage
+      ansible.builtin.command: df -h
+      register: disk_report
+      changed_when: false
+      when: report_type in ['disk', 'full']
+
+    - name: Display disk report
+      ansible.builtin.debug:
+        var: disk_report.stdout_lines
+      when: report_type in ['disk', 'full']
+
+    - name: Display memory information
+      ansible.builtin.debug:
+        msg: "Total memory: {{ ansible_memtotal_mb }} MB"
+      when: report_type in ['memory', 'full']
+
+    - name: Collect uptime
+      ansible.builtin.command: uptime
+      register: uptime_report
+      changed_when: false
+      when: include_uptime == 'yes'
+
+    - name: Display uptime
+      ansible.builtin.debug:
+        var: uptime_report.stdout
+      when: include_uptime == 'yes'
