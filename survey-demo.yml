@@ -1,0 +1,13 @@
+---
+- name: AAP Survey Variable Demonstration
+  hosts: all
+  gather_facts: true
+
+  tasks:
+    - name: Display survey information
+      ansible.builtin.debug:
+        msg:
+          - "Environment: {{ environment_name }}"
+          - "Report Type: {{ report_type }}"
+          - "Report Label: {{ report_label }}"
+          - "Hostname: {{ ansible_hostname }}"

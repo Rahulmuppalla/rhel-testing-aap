@@ -1,0 +1,24 @@
+---
+- name: Configure AAP Organizations
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars_files:
+    - ../configuration/lab.yml
+
+  tasks:
+    - name: Create or update organizations
+      ansible.controller.organization:
+        name: "{{ organization.name }}"
+        description: "{{ organization.description }}"
+        state: "{{ organization.state }}"
+        controller_host: "{{ controller_host }}"
+        controller_username: "{{ controller_username }}"
+        controller_password: "{{ controller_password }}"
+        validate_certs: "{{ validate_certs }}"
+      loop: "{{ organizations }}"
+      loop_control:
+        loop_var: organization
+        label: "{{ organization.name }}"
+      no_log: true

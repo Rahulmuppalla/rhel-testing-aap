@@ -1,0 +1,63 @@
+---
+- name: Create AAP Survey Job Template
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars_files:
+    - ../configuration/lab.yml
+
+  tasks:
+    - name: Create Linux Survey Job Template
+      ansible.controller.job_template:
+        name: LINUX-SURVEY-DEMO
+        description: Demonstration of passing survey variables to Ansible
+        organization: rahul
+        project: RHEL-TESTING-AAP
+        playbook: survey-demo.yml
+        inventory: AAP-LAB-INVENTORY
+        job_type: run
+        verbosity: 1
+        survey_enabled: true
+        survey_spec:
+          name: Linux Survey
+          description: Enter the health check parameters.
+          spec:
+            - question_name: Environment
+              question_description: Select the environment.
+              variable: environment_name
+              type: multiplechoice
+              required: true
+              default: LAB
+              choices: |
+                LAB
+                DEV
+                TEST
+
+            - question_name: Report Type
+              question_description: Select the report type.
+              variable: report_type
+              type: multiplechoice
+              required: true
+              default: full
+              choices: |
+                basic
+                disk
+                memory
+                full
+
+            - question_name: Report Label
+              question_description: Enter a report name.
+              variable: report_label
+              type: text
+              required: true
+              default: AAP Lab Health Check
+              min: 3
+              max: 50
+
+        state: present
+        controller_host: "{{ controller_host }}"
+        controller_username: "{{ controller_username }}"
+        controller_password: "{{ controller_password }}"
+        validate_certs: "{{ validate_certs }}"
+      no_log: true
