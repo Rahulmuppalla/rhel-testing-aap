@@ -1,6 +1,6 @@
 ---
 - name: AAP Survey Variable Demonstration
-  hosts: all
+  hosts: localhost
   gather_facts: true
 
   tasks:
